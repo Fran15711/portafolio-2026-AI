@@ -1,9 +1,5 @@
 {
 /* ===== Lo que se edita seguido ===== */
-const CV = {
-  es: 'https://drive.google.com/uc?export=download&id=1CpryN4KDSgOH5dWwPK6GuVV47gEgyKS1',
-  en: 'https://drive.google.com/uc?export=download&id=1rGv7N9OLhQVB8JeCTNmLs-vsdQbYjlMn',
-};
 /* Videos de Chocko y Conejos. En /video: nombre.mp4 (original con audio) y nombre-muda.mp4 (vista corta de la tarjeta). */
 const HISTORIAS = [['mariana-1', 'Mariana Rodríguez'], ['mariana-2', 'Mariana Rodríguez'], ['mariana-3', 'Mariana Rodríguez'], ['marcela', 'Marcela Mistral']];
 /* Máquinas 3D, servidas desde Shopify */
@@ -189,7 +185,6 @@ const ponerIdioma = l => {
   document.documentElement.lang = l;
   $$('[data-en]').forEach(e => { e.innerHTML = e.dataset[l]; });
   $$('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === l));
-  $$('[data-cv]').forEach(a => { a.href = CV[l]; });
   pintarVentas(n); pintarRank(n); pintarVisitas(n); pintarHistorias(n); pintarMarcas();
 };
 $$('[data-idioma]').forEach(b => b.onclick = () => { guardar('fn-idioma', b.dataset.idioma); ponerIdioma(b.dataset.idioma); enviar('language_changed', { label: b.dataset.idioma }); });
@@ -261,7 +256,7 @@ document.addEventListener('click', e => {
 });
 /* Al salir se manda el resumen. Si salió por un link de la página, puede volver, y solo se guarda el avance. */
 let porLink = 0, cerrada = false;
-document.addEventListener('click', e => { if (e.target.closest('a[target=_blank],a[data-cv]')) porLink = Date.now(); });
+document.addEventListener('click', e => { if (e.target.closest('a[target=_blank]')) porLink = Date.now(); });
 const cerrar = definitivo => {
   if (cerrada) return definitivo || enviar('session_progress', resumen(), true);
   if (!definitivo && Date.now() - porLink < 3000) return enviar('session_progress', resumen(), true);
