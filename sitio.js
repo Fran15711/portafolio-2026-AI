@@ -181,6 +181,7 @@ $$('[data-en]').forEach(e => { e.dataset.es = e.innerHTML; });
 let idioma = 'es';
 const ponerIdioma = l => {
   idioma = l;
+  $('#wa').href = 'https://wa.me/524778805671?text=' + encodeURIComponent(l === 'en' ? 'Hi Francisco, I saw your portfolio.' : 'Hola Francisco, vi tu portafolio.');
   const n = l === 'en' ? 1 : 0;
   document.documentElement.lang = l;
   $$('[data-en]').forEach(e => { e.innerHTML = e.dataset[l]; });
