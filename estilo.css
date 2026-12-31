@@ -301,3 +301,4 @@ button:active,a.ficha:active{opacity:.85}
 .barras u i{flex:1;min-width:0;border-radius:6px}.barras .f u .antes{background:rgba(255,255,255,.28)}
 .barras.dos span{font-size:13px}
 @media(max-width:800px){.barras:not(.dos){gap:3px;font-size:10px}.barras i{border-radius:6px}.barras.dos{gap:10px}.barras.dos b{font-size:25px}.barras.dos span{font-size:11px}}
+.guion .num{font-size:clamp(52px,7.4vw,104px)}.barras u{gap:3px}
