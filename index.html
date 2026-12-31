@@ -1,1126 +1,275 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de Francisco Noriega — Marketing Performance, Growth y Estrategia de Contenidos. Evidencias y resultados comprobables.">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Francisco Noriega · Marketing">
-  <meta property="og:description" content="Portafolio con evidencias y resultados comprobables de estrategias y proyectos de marketing.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://portafolio-2026-ai.vercel.app">
-  <meta property="og:image" content="https://portafolio-2026-ai.vercel.app/og-image.png">
-  <meta name="theme-color" content="#09090B">
-
-  <title>Francisco Noriega · Marketing</title>
-
-  <!-- Tipografía -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Model Viewer (para el GLB de Galga en la sección case study) -->
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Francisco Noriega, growth marketing</title>
+<meta name="claude:search" content="Portafolio web de Francisco Noriega, growth marketing manager en León. Abre con Galga Maquinaria: ventas, posiciones en Google, bordadoras por WhatsApp y máquinas SOMAX en 3D. Sigue Chocko con Mariana Rodríguez, su método, comercial de radio, videos, 21 marcas y contacto. Fondo negro, español e inglés.">
+<meta name="description" content="Maquinaria industrial, obleas de chocolate y 21 marcas más. Los resultados y las pruebas, a la vista.">
+<meta property="og:title" content="Francisco Noriega, growth marketing">
+<meta property="og:description" content="Maquinaria industrial, obleas de chocolate y 21 marcas más. Los resultados y las pruebas, a la vista.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portafolio-2026-ai.vercel.app/">
+<meta property="og:image" content="https://portafolio-2026-ai.vercel.app/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="font/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F8EF7'/%3E%3Cpath d='M11 24V8h11v3.500h-7v3.200h6v3.400h-6V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
-<!-- ============================================================
-     CURSOR TRAIL — canvas propio, gestionado por script.js
-============================================================ -->
-<canvas id="cursor-trail" aria-hidden="true"></canvas>
-
-<!-- ============================================================
-     SPLASH — pantalla de bienvenida temporal
-     Visible por defecto. El JS la oculta tras 3.2s o al hacer click.
-     noscript: si no hay JS, se oculta y el sitio aparece directamente.
-============================================================ -->
-<div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="Bienvenida">
-  <div class="splash__lang" role="group" aria-label="Idioma / Language">
-    <button class="splash__lang-btn is-active" id="splash-lang-es" aria-pressed="true">ES</button>
-    <span class="splash__lang-sep">·</span>
-    <button class="splash__lang-btn" id="splash-lang-en" aria-pressed="false">EN</button>
+<a class="salta" href="#galga" data-en="Skip to the work">Ir al trabajo</a>
+<header class="barra">
+  <a class="yo" href="#inicio">Francisco Noriega</a>
+  <nav aria-label="Secciones">
+    <a href="#galga">Galga</a>
+    <a href="#chocko">Chocko</a>
+    <a href="#metodo" data-en="How I work">Cómo trabajo</a>
+    <a href="#play">Play</a>
+    <a href="#marcas" data-en="Brands">Marcas</a>
+    <a href="#contacto" data-en="Contact">Contacto</a>
+  </nav>
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
   </div>
-  <div class="splash__inner">
-    <p class="splash__eyebrow" aria-hidden="true">Francisco Noriega · Portafolio</p>
-    <h1 class="splash__greeting" data-i18n="splash.greeting">Hola.</h1>
-    <p class="splash__line splash__line--1" data-i18n="splash.l1">
-      Si estás viendo esto, quiero trabajar contigo.
-    </p>
-    <p class="splash__line splash__line--2" data-i18n="splash.l2">
-      Gracias por tu tiempo, tu interés y tu buena intuición.
-    </p>
-    <p class="splash__line splash__line--3" data-i18n="splash.l3">
-      Este portafolio reúne evidencias y resultados de estrategias y proyectos de los que he sido responsable.
-    </p>
+</header>
+
+<main>
+<section id="inicio" class="inicio">
+  <h1 data-en="Hi. I’m Francisco.">Hola. Soy Francisco.</h1>
+  <p class="sub" data-en="Growth marketing. I research the market, build the strategy and measure all the way to the sale.">Growth marketing. Investigo el mercado, armo la estrategia y mido hasta la venta.</p>
+</section>
+
+<section id="galga">
+  <div class="abre">
+  <div class="titulo">
+    <img class="galga-logo" src="img/galga-blanco.webp" width="950" height="401" alt="Galga Maquinaria">
+    <h2 data-en="I published the prices the industry hides.">Publiqué los precios que la industria esconde.</h2>
+    <p data-en="Galga sells industrial machinery, a field where nobody shows prices so competitors won’t see them. I proposed it, argued for it and got it done. From the seventh month on, average monthly sales were 74% higher.">Galga vende maquinaria industrial, y ahí nadie muestra el precio para que no lo vea la competencia. Lo propuse, lo discutí y lo saqué adelante. A partir del séptimo mes, el promedio de ventas mensual fue 74% más alto.</p>
   </div>
-
-  <div class="splash__loader" aria-hidden="true">
-    <div class="splash__loader-row">
-      <span class="splash__loader-label" data-i18n="splash.loading">Cargando portafolio</span>
-      <span class="splash__loader-pct" id="splash-counter">0%</span>
-    </div>
-    <div class="splash__progress-track">
-      <div class="splash__progress-bar" id="splash-progress-bar"></div>
-    </div>
-    <p class="splash__loader-note" data-i18n="splash.note">
-      Versión en construcción — todavía estoy puliendo detalles.
-    </p>
-  </div>
-
-  <button class="splash__skip" id="splash-skip"
-          aria-label="Saltar introducción y entrar al portafolio"
-          data-track="welcome_skipped" data-i18n="splash.skip">Saltar</button>
-</div>
-
-<noscript>
-  <style>
-    #splash { display: none !important; }
-    #site   { opacity: 1 !important; visibility: visible !important; }
-  </style>
-</noscript>
-
-<!-- ============================================================
-     NAVBAR — fija, aparece visible con scroll
-============================================================ -->
-<nav id="navbar" class="navbar" aria-label="Navegación principal">
-  <div class="navbar__inner">
-    <a href="#chat" class="navbar__brand" aria-label="Ir al inicio">FN</a>
-
-    <ul class="navbar__links" id="navbar-links" role="list">
-      <li><a href="#proyectos" class="navbar__link"
-             data-track="nav_clicked" data-track-label="nav_proyectos">Proyectos</a></li>
-      <li><a href="#galga" class="navbar__link"
-             data-track="nav_clicked" data-track-label="nav_galga">Galga</a></li>
-      <li><a href="#experiencia" class="navbar__link"
-             data-track="nav_clicked" data-track-label="nav_experiencia">Experiencia</a></li>
-      <li><a href="#certificaciones" class="navbar__link"
-             data-track="nav_clicked" data-track-label="nav_certs">Certificaciones</a></li>
-      <li><a href="#contacto" class="navbar__link navbar__link--cta"
-             data-track="contact_clicked" data-track-label="nav_contacto">Contacto</a></li>
-    </ul>
-
-    <!-- Switch tema global: 🌙 / ☀️ -->
-    <div class="theme-switch" id="theme-toggle"
-         role="switch" aria-checked="false"
-         tabindex="0" aria-label="Cambiar a modo claro">
-      <span class="theme-switch__icon theme-switch__icon--moon" aria-hidden="true">🌙</span>
-      <div class="theme-switch__track">
-        <div class="theme-switch__thumb"></div>
+    <article class="ficha azul ventas">
+      <div class="vt">
+      <h3><span class="num" id="num">+74%</span> <span id="num-t"></span></h3>
+      <div class="selector" role="group" aria-label="Vista de la gráfica">
+        <button type="button" data-vista="prom" aria-pressed="true" data-en="Average">Promedio</button>
+        <button type="button" data-vista="cierre" aria-pressed="false" data-en="Year end">Cierre de año</button>
+        <button type="button" data-vista="mes" aria-pressed="false" data-en="By month">Por mes</button>
       </div>
-      <span class="theme-switch__icon theme-switch__icon--sun" aria-hidden="true">☀️</span>
-    </div>
 
-    <!-- Selector de idioma con banderas -->
-    <div class="navbar__lang" role="group" aria-label="Idioma">
-      <button class="navbar__lang-btn is-active" id="lang-btn-es"
-              aria-label="Ver en español" aria-pressed="true">
-        <img class="navbar__flag" src="https://flagcdn.com/24x18/mx.png"
-             srcset="https://flagcdn.com/48x36/mx.png 2x"
-             width="24" height="18" alt="Español">
-        <span>ES</span>
-      </button>
-      <button class="navbar__lang-btn" id="lang-btn-en"
-              aria-label="View in English" aria-pressed="false">
-        <img class="navbar__flag" src="https://flagcdn.com/24x18/us.png"
-             srcset="https://flagcdn.com/48x36/us.png 2x"
-             width="24" height="18" alt="English">
-        <span>EN</span>
-      </button>
-    </div>
+      <p class="nota" data-en="2025 sales attributed to marketing, from the annual report. January to June average = 100. Similar marketing spend in both halves.">Ventas de 2025 atribuidas a marketing, según el reporte anual. Promedio de enero a junio = 100. Gasto de marketing similar en ambas partes.</p>
+      </div>
+      <div class="barras" id="ventas" role="img"></div>
+    </article>
+  </div>
+  <div class="bento">
+    <article class="ficha m6 pasos4">
+      <h3 data-en="How it happened">Cómo pasó</h3>
+      <ol>
+        <li><b data-en="I researched it">Lo investigué</b><span data-en="With Semrush data and the book They Ask, You Answer: answer in public what the customer already asks. The first thing they ask is the price.">Con datos de Semrush y el libro They Ask, You Answer: contesta en público lo que el cliente ya pregunta. Lo primero que pregunta es el precio.</span></li>
+        <li><b data-en="I fought for it">Lo defendí</b><span data-en="We debated it and at first it was turned down, because nobody in the industry does it.">Se discutió y al principio se rechazó, porque nadie en la industria lo hace.</span></li>
+        <li><b data-en="I set it up">Lo configuré</b><span data-en="In Google Merchant Center and Search Console. Without a published price, you’re not in Merchant Center.">En Google Merchant Center y Search Console. Sin precio publicado, no estás en Merchant Center.</span></li>
+        <li><b data-en="It worked">Funcionó</b><span data-en="Results showed after six months, mostly through Merchant Center. The industry still doesn’t publish prices.">Los resultados llegaron a los seis meses, sobre todo por Merchant Center. La industria sigue sin publicarlos.</span></li>
+      </ol>
+    </article>
+    <article class="ficha m3 primero">
+      <h3 data-en="Top of Google, with no paid clicks">Arriba en Google, sin pagar clics</h3>
+      <ol class="rank" id="rank"></ol>
+      <p class="nota" data-en="Searches per month in Mexico and best position of galga.mx. “plotter” and “plotter de impresión”, May 2026; the rest, December 2026. Semrush.">Búsquedas al mes en México y mejor posición de galga.mx. “plotter” y “plotter de impresión”, en mayo de 2026; las demás, en diciembre de 2026. Semrush.</p>
+    </article>
+    <article class="ficha m3 visitas">
+      <h3 data-en="From 0 to 4,524 visits a month from Google">De 0 a 4,524 visitas al mes desde Google</h3>
+      <svg id="linea" viewBox="0 0 400 210" role="img" aria-label="Visitas orgánicas: diciembre 2024 casi cero, abril 2025 651, agosto 2025 3,245, marzo 2026 4,524"></svg>
+      <p class="nota" data-en="galga.mx, Semrush estimate. March 2026 was the peak; December 2026 is at 2,129.">galga.mx, estimación de Semrush. Marzo de 2026 fue el pico; diciembre de 2026 va en 2,129.</p>
+    </article>
+    <article class="ficha m6 bordadoras">
+      <div class="bt">
+        <h3 data-en="$13,200 in ads brought in $2,320,000 in sales">$13,200 en anuncios trajeron $2,320,000 en ventas</h3>
+        <ol class="camino">
+          <li><b>$13,200</b><span data-en="spent on ads">invertidos en anuncios</span></li>
+          <li><b>460</b><span data-en="people wrote on WhatsApp">personas escribieron por WhatsApp</span></li>
+          <li><b>7</b><span data-en="bought a machine">compraron una máquina</span></li>
+          <li><b>$2,320,000</b><span data-en="in sales">en ventas</span></li>
+        </ol>
+        <p class="nota" data-en="Embroidery machines. Six Meta Ads campaigns, September to December 2025. Mexican pesos.">Bordadoras. Seis campañas de Meta Ads, de septiembre a diciembre de 2025.</p>
+      </div>
+      <img src="img/bordadora.webp" width="789" height="789" loading="lazy" alt="Bordadora industrial de dos cabezas">
+    </article>
+    <article class="ficha claro m6 tresd" id="tresd">
+      <div class="tt3">
+        <h3 data-en="The line that sews a polo">La línea que cose una polo</h3>
+        <p data-en="A photo doesn’t explain an automatic sewing machine. So I put each station in 3D, and with that we introduced SOMAX in Mexico.">Una foto no explica una máquina de coser automática. Por eso puse cada estación en 3D, y con eso presentamos SOMAX en México.</p>
+        <div class="selector osc" role="group" aria-label="Estación de la línea">
+          <button type="button" data-maq="a" aria-pressed="true" data-en="Placket">Aletilla</button>
+          <button type="button" data-maq="d" aria-pressed="false" data-en="Buttons">Botones</button>
+          <button type="button" data-maq="b" aria-pressed="false" data-en="Side vent">Abertura</button>
+          <button type="button" data-maq="c" aria-pressed="false" data-en="Hem">Bastilla</button>
+        </div>
+        <a class="boton negro" href="https://galga.mx/pages/experiencia-de-confeccion-automatizada-somax" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="galga_somax" data-en="Walk the full line">Recorrer la línea completa</a>
+      </div>
+      <div class="giro" id="giro"><img id="cuadro" src="img/maq-a.webp" width="560" height="540" alt="Máquina SOMAX"><p id="giro-n" hidden></p></div>
+      
+    </article>
+    <a class="ficha m3 pantalla" href="https://galga.mx/pages/simulador-de-credito" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="galga_simulador">
+      <img src="img/simulador.webp" width="560" height="297" loading="lazy" alt="Simulador de crédito de galga.mx">
+      <span class="pie"><b data-en="Credit simulator">Simulador de crédito</b><span data-en="Marketing is the customer’s department. Here buyers work out their monthly payment, learn on their own and reach the sales rep better informed. At a trade show, you just slide.">Marketing es el departamento del cliente. Aquí calcula su mensualidad, se informa solo y llega mejor calificado con el vendedor. En una expo, basta con deslizar.</span></span>
+    </a>
+    <div class="ficha m3 tiks"><h3 data-en="Trade shows on TikTok">Expos en TikTok</h3><div><a class="tk" href="https://www.tiktok.com/@galga_maquinaria/video/7630926175451254037" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="tiktok_calcetines"><img src="img/tt-1.webp" width="243" height="246" loading="lazy" alt="Máquina de calcetines en una expo"><span class="pie"><b>33,700</b><span data-en="sock machine">vistas, calcetines</span></span></a><a class="tk" href="https://www.tiktok.com/@galga_maquinaria/video/7599803883996679444" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="tiktok_santoni"><img src="img/tt-2.webp" width="243" height="246" loading="lazy" alt="Tejedora circular Santoni"><span class="pie"><b>16,600</b><span data-en="views, circular knitting">vistas, tejedora circular</span></span></a><a class="tk" href="https://www.tiktok.com/@galga_maquinaria/video/7553060685966511368" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="tiktok_somax"><img src="img/tt-3.webp" width="243" height="246" loading="lazy" alt="Costura automática Somax"><span class="pie"><b>13,700</b><span data-en="views, automated sewing">vistas, costura automática</span></span></a></div><p class="nota" data-en="On an account built from scratch, now at 1,266 followers.">En una cuenta creada desde cero, hoy con 1,266 seguidores.</p></div>
+  </div>
+</section>
 
-    <button class="navbar__trigger" id="navbar-trigger"
-            aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-links">
-      <span class="navbar__burger"></span>
-      <span class="navbar__burger"></span>
+<section id="chocko">
+  <div class="titulo">
+    <h2 data-en="I also sell chocolate wafers.">También vendo obleas de chocolate.</h2>
+    <p data-en="Same business group, another world. For Chocko-Obleas and Conejos I made the influencer strategy with Mariana Rodríguez and Marcela Mistral. Tap to watch with sound.">Mismo grupo empresarial, otro mundo. Para Chocko-Obleas y Conejos hice la estrategia de influencers con Mariana Rodríguez y Marcela Mistral. Tócalos para verlos con sonido.</p>
+  </div>
+  <div class="historias" id="historias" tabindex="0" role="region" aria-label="Videos de Mariana Rodríguez y Marcela Mistral"></div>
+  <div class="bento">
+    <article class="ficha rosa m4 guion">
+      <div><h3><span class="num">+24.6%</span> <span data-en="in sales">en ventas</span></h3>
+      <p data-en="The goal was brand positioning, and for people to know it’s sold at Costco. For Mariana’s script I proposed one question: “Which one’s your favorite?”">El objetivo era posicionar la marca y que la gente supiera que se vende en Costco. Para el guion de Mariana propuse una pregunta: “¿Cuál es su favorito?”</p></div>
+    </article>
+    <button type="button" class="ficha m2 moyo" data-abrir="moyo">
+      <span class="abanico"><img src="img/moyo-choco.webp" alt="" width="384" height="513" loading="lazy"><img src="img/moyo-lila.webp" alt="" width="384" height="513" loading="lazy"><img src="img/moyo-crunch.webp" alt="" width="384" height="513" loading="lazy"></span>
+      <span class="pie"><b>Chocko + Moyo</b><span data-en="The crunch in your frozen yogurt">El crunch de tu yogurt helado</span></span>
     </button>
   </div>
-</nav>
-
-<!-- ============================================================
-     SITE — contenido principal
-     Oculto hasta que el splash termina (JS controla la transición).
-============================================================ -->
-<main id="site" class="site" aria-label="Contenido principal">
-
-  <!-- ==========================================
-       1 · CHAT — hero / asistente IA
-  ========================================== -->
-  <section id="chat" class="s-chat" data-section-label="Chat IA"
-           aria-labelledby="chat-title">
-
-    <!-- Área de conversación (vacía al inicio) -->
-    <div class="chat__conversation" id="chat-conversation"
-         role="log" aria-live="polite" aria-label="Conversación con el asistente"
-         aria-atomic="false">
-      <!-- Los mensajes los inyecta script.js -->
-    </div>
-
-    <!-- Centro: headline + typewriter (se oculta cuando hay mensajes) -->
-    <div class="chat__center" id="chat-center">
-      <div class="chat__headline">
-        <p class="chat__context">Francisco Noriega · Marketing Performance</p>
-        <h1 class="chat__title" id="chat-title" data-i18n="chat.title">Pregúntame antes de la entrevista.</h1>
-        <p class="chat__sub" data-i18n-html="chat.sub">Es una pre-entrevista: pregúntame por mi experiencia, mis proyectos o qué hago fuera del trabajo.<br>
-          Te responde una versión mía entrenada con todo lo que he hecho.</p>
-        <p class="chat__scroll-invite"><a href="#metricas" data-i18n="chat.scrollInvite">O explora el portafolio directamente ↓</a></p>
-      </div>
-
-      <!-- Typewriter: cicla sugerencias de preguntas -->
-      <div class="chat__typewriter" id="chat-typewriter" aria-hidden="true">
-        <span class="chat__typewriter-dot" aria-hidden="true"></span>
-        <span id="typewriter-text"></span>
-        <span class="chat__cursor" aria-hidden="true"></span>
-      </div>
-    </div>
-
-    <!-- Input + chips (siempre visible en la parte inferior) -->
-    <div class="chat__input-area" id="chat-input-area">
-
-      <!-- Chips de sugerencias rápidas -->
-      <div class="chat__chips" id="chat-chips" role="group" aria-label="Preguntas sugeridas">
-        <button class="chat__chip"
-                data-question="¿Cómo piensas?"
-                data-track="suggested_prompt_clicked"
-                data-track-label="como_piensas">
-          ¿Cómo piensas?
-        </button>
-        <button class="chat__chip"
-                data-question="¿Qué tan medible es tu trabajo?"
-                data-track="suggested_prompt_clicked"
-                data-track-label="trabajo_medible">
-          ¿Qué tan medible es tu trabajo?
-        </button>
-        <button class="chat__chip"
-                data-question="¿Qué harías en mi equipo?"
-                data-track="suggested_prompt_clicked"
-                data-track-label="que_harias_equipo">
-          ¿Qué harías en mi equipo?
-        </button>
-      </div>
-
-      <!-- Campo de texto -->
-      <div class="chat__form" role="search" aria-label="Pregunta al asistente">
-        <textarea
-          id="chat-input"
-          class="chat__textarea"
-          placeholder="Escríbeme una pregunta…" data-i18n-ph="chat.placeholder"
-          rows="1"
-          maxlength="300"
-          aria-label="Escribe tu pregunta"
-          autocomplete="off"
-          spellcheck="false"
-          data-track="chat_focus"
-        ></textarea>
-        <button id="chat-send" class="chat__send"
-                aria-label="Enviar pregunta" data-i18n-aria="chat.send"
-                data-track="chat_question_submitted"
-                disabled>
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <path d="M7.5 1.5v12M2 6l5.5-4.5L13 6"
-                  stroke="currentColor" stroke-width="1.4"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Estado de carga -->
-      <div class="chat__loading" id="chat-loading" hidden
-           role="status" aria-label="El asistente está respondiendo">
-        <span></span><span></span><span></span>
-      </div>
-
-      <!-- Disclaimer -->
-      <p class="chat__disclaimer">
-        El asistente puede cometer errores. Para información exacta, revisa las evidencias
-        o <a href="#contacto" data-track="contact_clicked"
-              data-track-label="chat_disclaimer_contact">escríbeme directamente</a>.
-      </p>
-    </div>
-
-    <!-- Flecha de scroll hacia abajo -->
-    <a href="#metricas" class="chat__scroll-hint" aria-label="Ver más contenido">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M2 5l6 6 6-6"
-              stroke="currentColor" stroke-width="1.3"
-              stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-  </section>
-
-  <!-- ==========================================
-       2 · MÉTRICAS — barra de números clave
-  ========================================== -->
-  <section id="metricas" class="s-metricas" data-section-label="Métricas"
-           aria-label="Métricas principales">
-    <div class="metricas__inner">
-
-      <div class="metrica">
-        <span class="metrica__value"
-              data-to="26136692"
-              data-format="currency"
-              data-compact="1"
-              aria-label="26 millones de pesos de revenue atribuido a marketing en 2025">$—</span>
-        <span class="metrica__label">Revenue atribuido<br>a marketing · 2025</span>
-      </div>
-
-      <div class="metrica__sep" aria-hidden="true"></div>
-
-      <div class="metrica">
-        <span class="metrica__value"
-              data-to="1226"
-              data-suffix="%"
-              aria-label="1226 por ciento de ROAS en Galga Maquinaria en 2025">—</span>
-        <span class="metrica__label">ROAS general<br>Galga · 2025</span>
-      </div>
-
-      <div class="metrica__sep" aria-hidden="true"></div>
-
-      <div class="metrica">
-        <span class="metrica__value"
-              data-to="64.7"
-              data-suffix="x"
-              aria-label="64 punto 7 veces de ROAS en categoría Mimaki">—</span>
-        <span class="metrica__label">ROAS Mimaki<br>Impresión</span>
-      </div>
-
-      <div class="metrica__sep" aria-hidden="true"></div>
-
-      <div class="metrica">
-        <span class="metrica__value"
-              data-to="23"
-              aria-label="23 marcas que puedes revisar">—</span>
-        <span class="metrica__label">Marcas que<br>puedes revisar</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       3 · PROYECTOS — hexágonos + evidencias
-  ========================================== -->
-  <section id="proyectos" class="s-proyectos" data-section-label="Proyectos / Evidencias"
-           aria-labelledby="proyectos-title">
-
-    <!-- Capa de ambiente: el fondo cambia por marca seleccionada -->
-    <div class="proyectos__ambient" id="proyectos-ambient" aria-hidden="true"></div>
-
-    <div class="proyectos__inner">
-
-      <div class="proyectos__header">
-        <p class="section-eyebrow">Proyectos</p>
-        <h2 class="section-title" id="proyectos-title">23 marcas. No dejes que te las cuente.</h2>
-        <p class="section-sub">
-          Velo por ti mismo: el comercial de radio, la estrategia de comunicación,
-          cada proyecto. Selecciona una marca y revisa la evidencia directa.
-        </p>
-      </div>
-
-      <!-- Filtros -->
-      <div class="proyectos__filters" role="group" aria-label="Filtrar proyectos">
-        <div class="filter-group">
-          <label for="filter-sector" class="filter-label">Sector</label>
-          <select id="filter-sector" class="filter-select"
-                  aria-label="Filtrar por sector de la empresa">
-            <option value="">Todos los sectores</option>
-            <option value="seguridad">Seguridad</option>
-            <option value="ropa">Ropa y calzado</option>
-            <option value="manufactura">Manufactura</option>
-            <option value="alimentos">Alimentos y bebidas</option>
-            <option value="inmobiliario">Inmobiliario</option>
-            <option value="agencia">Agencia de marketing</option>
-            <option value="turismo">Turismo y hospedaje</option>
-            <option value="retail">Plaza comercial</option>
-            <option value="salud">Salud</option>
-            <option value="arrendamiento">Arrendamiento</option>
-            <option value="construccion">Materiales y construcción</option>
-            <option value="arte">Arte y decoración</option>
-            <option value="maquinaria">Maquinaria</option>
-            <option value="agroalimentario">Agroalimentario</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="filter-type" class="filter-label">Tipo de trabajo</label>
-          <select id="filter-type" class="filter-select"
-                  aria-label="Filtrar por tipo de trabajo">
-            <option value="">Todos los tipos</option>
-            <option value="Posts">Posts / Redes sociales</option>
-            <option value="Blog">Blog SEO</option>
-            <option value="Video">Video</option>
-            <option value="Página web - E-commerce">Página web</option>
-            <option value="Presentación de Ventas">Presentación</option>
-            <option value="Estrategia de Comunicación">Estrategia</option>
-            <option value="Investigación de mercado">Investigación</option>
-            <option value="Mailing">Mailing</option>
-            <option value="Naming">Naming</option>
-            <option value="Fotografía">Fotografía</option>
-            <option value="Campañas con Influencers">Influencers</option>
-            <option value="Expo">Expo</option>
-            <option value="Endomarketing">Endomarketing</option>
-            <option value="comercial de radio">Comercial de radio</option>
-            <option value="Mistery Shopper">Mistery Shopper</option>
-          </select>
-        </div>
-
-        <button class="filter-reset" id="filter-reset"
-                aria-label="Limpiar todos los filtros">
-          Limpiar
-        </button>
-      </div>
-
-      <!-- Panal de hexágonos
-           data-index corresponde al índice en el array hexData[] de script.js
-           data-sector se usa para el filtro de sector
-           Orden: fila1(5) fila2(4) fila3(5) fila4(4) fila5(5) = 23
-      -->
-      <div class="hex-panal" id="hex-panal"
-           role="list" aria-label="Galería de marcas y proyectos">
-
-        <!-- Fila 1 — 5 hexágonos -->
-        <div class="hex-row" role="presentation">
-          <div class="hex-wrap" data-index="0">
-            <div class="hex" role="listitem" data-sector="seguridad"
-                 tabindex="0" aria-label="Centinela — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/loguin%20centinela.png">
-              <span class="hex__name">Centinela</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="1">
-            <div class="hex" role="listitem" data-sector="ropa"
-                 tabindex="0" aria-label="Denver Icy — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/LOGO_DENVER_BLANCO_Y_DORADO%20imagotipo.png">
-              <span class="hex__name">Denver Icy</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="2">
-            <div class="hex" role="listitem" data-sector="manufactura"
-                 tabindex="0" aria-label="Evacolors — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/imagotipo%20fabricante-de-espuma-eva-header-logo.png">
-              <span class="hex__name">Evacolors</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="3">
-            <div class="hex" role="listitem" data-sector="alimentos"
-                 tabindex="0" aria-label="Italian Coffee León — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/avqzgkag0.png">
-              <span class="hex__name">Italian Coffee</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="4">
-            <div class="hex" role="listitem" data-sector="alimentos"
-                 tabindex="0" aria-label="Chimirica — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo%20chimirica.png">
-              <span class="hex__name">Chimirica</span>
-            </div>
-          </div>
-        </div><!-- /hex-row 1 -->
-
-        <!-- Fila 2 — 4 hexágonos (offset) -->
-        <div class="hex-row hex-row--offset" role="presentation">
-          <div class="hex-wrap" data-index="5">
-            <div class="hex" role="listitem" data-sector="ropa"
-                 tabindex="0" aria-label="Mex7 Boots — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo%20mex7%20boots.png">
-              <span class="hex__name">Mex7 Boots</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="6">
-            <div class="hex" role="listitem" data-sector="inmobiliario"
-                 tabindex="0" aria-label="Bikia — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo%20bikia.png">
-              <span class="hex__name">Bikia</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="7">
-            <div class="hex" role="listitem" data-sector="agencia"
-                 tabindex="0" aria-label="Mercadoctor — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/media%20(6)%202.png">
-              <span class="hex__name">Mercadoctor</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="8">
-            <div class="hex" role="listitem" data-sector="turismo"
-                 tabindex="0" aria-label="Ecoparque Providencia — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo%20ecoparque%20providencia.png">
-              <span class="hex__name">Ecoparque Prov.</span>
-            </div>
-          </div>
-        </div><!-- /hex-row 2 -->
-
-        <!-- Fila 3 — 5 hexágonos -->
-        <div class="hex-row" role="presentation">
-          <div class="hex-wrap" data-index="9">
-            <div class="hex" role="listitem" data-sector="retail"
-                 tabindex="0" aria-label="Plaza Norte — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/loguin.png">
-              <span class="hex__name">Plaza Norte</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="10">
-            <div class="hex" role="listitem" data-sector="salud"
-                 tabindex="0" aria-label="Wellness No Brand — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/media%20(1).png">
-              <span class="hex__name">Wellness NB</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="11">
-            <div class="hex" role="listitem" data-sector="arrendamiento"
-                 tabindex="0" aria-label="Rocarent — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/ROCARENT%20LOGO.png">
-              <span class="hex__name">Rocarent</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="12">
-            <div class="hex" role="listitem" data-sector="retail"
-                 tabindex="0" aria-label="Paseo Morelos — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/PASEO%20MORELOS.png">
-              <span class="hex__name">Paseo Morelos</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="13">
-            <div class="hex" role="listitem" data-sector="construccion"
-                 tabindex="0" aria-label="Acabados del Pacífico — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/244170509_1976705719155936_2401628594957245460_n.png">
-              <span class="hex__name">Acabados Pac.</span>
-            </div>
-          </div>
-        </div><!-- /hex-row 3 -->
-
-        <!-- Fila 4 — 4 hexágonos (offset) -->
-        <div class="hex-row hex-row--offset" role="presentation">
-          <div class="hex-wrap" data-index="14">
-            <div class="hex" role="listitem" data-sector="turismo"
-                 tabindex="0" aria-label="Campestre Providencia — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo-PRV.png">
-              <span class="hex__name">Campestre Prov.</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="15">
-            <div class="hex" role="listitem" data-sector="arte"
-                 tabindex="0" aria-label="11inks — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/imagotipo%2011%20inks.png">
-              <span class="hex__name">11inks</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="16">
-            <div class="hex" role="listitem" data-sector="maquinaria"
-                 tabindex="0" aria-label="Suma Lift — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/media%20(3).png">
-              <span class="hex__name">Suma Lift</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="17">
-            <div class="hex" role="listitem" data-sector="agroalimentario"
-                 tabindex="0" aria-label="Agro Guanajuato — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo-agro.png">
-              <span class="hex__name">Agro Guanajuato</span>
-            </div>
-          </div>
-        </div><!-- /hex-row 4 -->
-
-        <!-- Fila 5 — 5 hexágonos -->
-        <div class="hex-row" role="presentation">
-          <div class="hex-wrap" data-index="18">
-            <div class="hex" role="listitem" data-sector="maquinaria"
-                 tabindex="0" aria-label="Tortigama — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/media%20(4).png">
-              <span class="hex__name">Tortigama</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="19">
-            <div class="hex" role="listitem" data-sector="inmobiliario"
-                 tabindex="0" aria-label="Vallua — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/VAL_logo.png">
-              <span class="hex__name">Vallua</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="20">
-            <div class="hex" role="listitem" data-sector="inmobiliario"
-                 tabindex="0" aria-label="Torre Neen — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/logo-neen.png">
-              <span class="hex__name">Torre Neen</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="21">
-            <div class="hex" role="listitem" data-sector="inmobiliario"
-                 tabindex="0" aria-label="Slider Desarrollos — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/Recurso-5.png">
-              <span class="hex__name">Slider Desarro.</span>
-            </div>
-          </div>
-          <div class="hex-wrap" data-index="22">
-            <div class="hex" role="listitem" data-sector="salud"
-                 tabindex="0" aria-label="Dra. Karen Kelly — ver proyectos y evidencias">
-              <img class="hex__img" loading="lazy" alt=""
-                   src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/media%20(5).png">
-              <span class="hex__name">Dra. K. Kelly</span>
-            </div>
-          </div>
-        </div><!-- /hex-row 5 -->
-
-      </div><!-- /hex-panal -->
-
-    </div><!-- /proyectos__inner -->
-  </section>
-
-  <!-- ==========================================
-       4 · GALGA — case study principal
-  ========================================== -->
-  <section id="galga" class="s-galga" data-section-label="GalgaX Case Study"
-           aria-labelledby="galga-title">
-    <div class="galga__inner">
-
-      <!-- Header -->
-      <div class="galga__header">
-        <p class="section-eyebrow">Case Study · 2024–2025</p>
-        <h2 class="section-title" id="galga-title">Galga Maquinaria</h2>
-        <p class="section-sub">
-          Marketing de performance en sector industrial B2B.
-          SEO, Google Ads, contenido y analítica construidos desde cero.
-        </p>
-      </div>
-
-      <!-- KPIs animados -->
-      <div class="galga__kpis" role="list" aria-label="Métricas clave del caso Galga">
-        <div class="galga__kpi" role="listitem">
-          <span class="galga__kpi-value"
-                data-to="26136692"
-                data-format="currency"
-                data-compact="1"
-                aria-label="26 millones de pesos de revenue atribuido">$—</span>
-          <span class="galga__kpi-label">Revenue atribuido</span>
-        </div>
-        <div class="galga__kpi" role="listitem">
-          <span class="galga__kpi-value"
-                data-to="1226"
-                data-suffix="%"
-                aria-label="1226 por ciento de ROAS general anual 2025">—</span>
-          <span class="galga__kpi-label">ROAS general · 2025</span>
-        </div>
-        <div class="galga__kpi galga__kpi--highlight" role="listitem">
-          <span class="galga__kpi-value"
-                data-to="64.7"
-                data-suffix="x"
-                aria-label="ROAS de 64 punto 7 veces en Mimaki Impresión">—</span>
-          <span class="galga__kpi-label">ROAS Mimaki Impresión</span>
-        </div>
-        <div class="galga__kpi" role="listitem">
-          <span class="galga__kpi-value"
-                data-to="1801203"
-                data-format="currency"
-                data-compact="1"
-                aria-label="1 punto 8 millones de pesos de inversión total">$—</span>
-          <span class="galga__kpi-label">Inversión total</span>
-        </div>
-      </div>
-
-      <!-- Cuerpo: descripción + model-viewer -->
-      <div class="galga__body">
-
-        <!-- Columna izquierda: texto + evidencias -->
-        <div class="galga__content">
-          <p class="galga__description">
-            En 2025 atribuí $26.1M MXN en revenue con una inversión de $1.8M:
-            un ROAS general de 1,226%, con una categoría estrella
-            (Mimaki Impresión) que llegó a 64.7x.
-          </p>
-          <p class="galga__description">
-            El trabajo incluyó SEO técnico, campañas de búsqueda,
-            contenido B2B, dashboards en Looker Studio y reportes
-            ejecutivos mensuales para toma de decisiones.
-          </p>
-
-          <nav class="galga__evidence" aria-label="Evidencias del caso Galga">
-            <a href="https://fran15711.github.io/reporteanualgalga2025/"
-               class="galga__evidence-link"
-               onclick="event.preventDefault(); openPopup(this.href)"
-               data-track="external_link_clicked"
-               data-track-label="galga_reporte_anual">
-              Aquí lo puedes ver — reporte anual 2025
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1.5 8.5L8.5 1.5M8.5 1.5H3.5M8.5 1.5V6.5"
-                      stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </a>
-            <a href="https://es.semrush.com/analytics/overview/?q=galga.mx&protocol=https&searchType=domain"
-               class="galga__evidence-link"
-               target="_blank" rel="noopener noreferrer"
-               data-track="external_link_clicked"
-               data-track-label="galga_semrush">
-              Semrush galga.mx
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1.5 8.5L8.5 1.5M8.5 1.5H3.5M8.5 1.5V6.5"
-                      stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </a>
-            <a href="https://fran15711.github.io/reportemensualetmcolombia/"
-               class="galga__evidence-link"
-               onclick="event.preventDefault(); openPopup(this.href)"
-               data-track="external_link_clicked"
-               data-track-label="galga_reporte_mensual">
-              Ejemplo reporte mensual
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M1.5 8.5L8.5 1.5M8.5 1.5H3.5M8.5 1.5V6.5"
-                      stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </a>
-          </nav>
-        </div>
-
-        <!-- Columna derecha: model-viewer Mimaki -->
-        <div class="galga__model-wrap">
-          <p class="galga__model-caption">
-            No solo en slides.<br>
-            El equipo que generó el ROAS de 64.7x.
-          </p>
-
-          <model-viewer
-            id="mimaki-viewer"
-            class="galga__model-viewer"
-            src="https://cdn.shopify.com/3d/models/0aacfdb4c31734ca/mimaki_UJ330H.glb"
-            poster="https://galga.mx/cdn/shop/files/f90ba951d393bfac8ca118850d36fbd5187989f086a0f46718bca9af8cf6f53b.png?v=1775677837&width=1600"
-            alt="Impresora Mimaki UJ-330H — equipo de impresión UV de Galga Maquinaria"
-            auto-rotate
-            auto-rotate-delay="2000"
-            rotation-per-second="6deg"
-            camera-controls
-            disable-pan
-            shadow-intensity="0.25"
-            exposure="1.15"
-            environment-image="neutral"
-            loading="lazy"
-            reveal="auto"
-            ar
-            data-track="model_viewer_interaction"
-          >
-            <!-- Barra de progreso personalizada -->
-            <div slot="progress-bar" class="galga__model-progress-bar" id="mv-progress-bar">
-              <span class="galga__model-progress-label" id="mv-progress-label">Cargando modelo AR…</span>
-              <div class="galga__model-progress-fill-track">
-                <div class="galga__model-progress-fill" id="mv-progress-fill"></div>
-              </div>
-            </div>
-
-            <!-- Fallback si el GLB no carga -->
-            <div slot="error" class="galga__model-error" role="alert">
-              <p>El modelo 3D no está disponible.</p>
-              <a href="https://cdn.shopify.com/3d/models/0aacfdb4c31734ca/mimaki_UJ330H.glb"
-                 target="_blank" rel="noopener noreferrer"
-                 data-track="external_link_clicked"
-                 data-track-label="galga_glb_fallback">
-                Ver archivo GLB →
-              </a>
-            </div>
-            <!-- Microinstrucción de interacción (mobile) -->
-            <div class="galga__model-hint" id="mv-hint" aria-hidden="true" data-i18n="mv.hint">Arrastra para rotar</div>
-          </model-viewer>
-        </div>
-
-      </div><!-- /galga__body -->
-    </div><!-- /galga__inner -->
-  </section>
-
-  <!-- ==========================================
-       5 · EXPERIENCIA — timeline limpia
-  ========================================== -->
-  <!-- ==========================================
-       5 · EXPERIENCIA — cartas como protagonistas
-  ========================================== -->
-  <section id="experiencia" class="s-experiencia" data-section-label="Experiencia"
-           aria-labelledby="experiencia-title">
-    <div class="experiencia__inner">
-
-      <div class="experiencia__header">
-        <p class="section-eyebrow">Trayectoria</p>
-        <h2 class="section-title" id="experiencia-title">
-          Cuatro etapas.<br>Las empresas que me recomiendan.
-        </h2>
-        <p class="section-sub">
-          No es mi palabra contra el mundo: las empresas donde trabajé
-          dejaron su recomendación por escrito. Cada carta abre aquí mismo.
-        </p>
-      </div>
-
-      <!-- Las cartas SON el contenido, no el apéndice -->
-      <div class="exp-letters-grid">
-
-        <!-- Galga: link al case study en lugar de carta -->
-        <div class="exp-letter exp-letter--featured">
-          <div class="exp-letter__meta">
-            <span class="exp-letter__period">2024 — Actual</span>
-            <span class="exp-item__badge">Actual</span>
-          </div>
-          <h3 class="exp-letter__company">Galga Maquinaria</h3>
-          <p class="exp-letter__role">Marketing Performance / Growth</p>
-          <a href="#galga" class="exp-letter__cta"
-             data-track="nav_clicked" data-track-label="exp_to_galga">
-            Ver case study — $26.1M MXN atribuido en 2025 →
-          </a>
-        </div>
-
-        <a href="https://fran15711.github.io/cartarecomendacionevacolors/"
-           class="exp-letter"
-           onclick="event.preventDefault(); openPopup(this.href)"
-           data-track="external_link_clicked" data-track-label="carta_evacolors">
-          <div class="exp-letter__meta">
-            <span class="exp-letter__period">2023 — 2024</span>
-          </div>
-          <h3 class="exp-letter__company">Evacolors</h3>
-          <p class="exp-letter__role">Marketing y Contenidos · Manufactura B2B</p>
-          <span class="exp-letter__cta">Abrir carta de recomendación →</span>
-        </a>
-
-        <a href="https://fran15711.github.io/cartarecomendacionmdr/"
-           class="exp-letter"
-           onclick="event.preventDefault(); openPopup(this.href)"
-           data-track="external_link_clicked" data-track-label="carta_mercadoctor">
-          <div class="exp-letter__meta">
-            <span class="exp-letter__period">2022 — 2023</span>
-          </div>
-          <h3 class="exp-letter__company">Mercadoctor</h3>
-          <p class="exp-letter__role">Marketing de Contenidos · Agencia</p>
-          <span class="exp-letter__cta">Abrir carta de recomendación →</span>
-        </a>
-
-        <a href="https://fran15711.github.io/cartasrecomendacion/"
-           class="exp-letter"
-           onclick="event.preventDefault(); openPopup(this.href)"
-           data-track="external_link_clicked" data-track-label="carta_mex7">
-          <div class="exp-letter__meta">
-            <span class="exp-letter__period">2020 — 2022</span>
-          </div>
-          <h3 class="exp-letter__company">Mex7 Boots</h3>
-          <p class="exp-letter__role">Encargado de Marketing · Shopify + ferias</p>
-          <span class="exp-letter__cta">Abrir carta de recomendación →</span>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       6 · CERTIFICACIONES — tiles premium
-       El efecto spotlight (luz que sigue al mouse) lo aplica script.js
-       actualizando --mouse-x / --mouse-y en cada cert-card.
-  ========================================== -->
-  <section id="certificaciones" data-section-label="Certificaciones" class="s-certificaciones"
-           data-track-section="certificaciones"
-           aria-labelledby="certs-title">
-    <div class="certificaciones__inner">
-
-      <div class="certificaciones__header">
-        <p class="section-eyebrow">Certificaciones</p>
-        <h2 class="section-title" id="certs-title">No solo aprendí en la cancha.</h2>
-        <p class="section-sub">
-          Lo empírico está bien, pero también me formé. Cada botón
-          lleva a la credencial original.
-        </p>
-      </div>
-
-      <!-- Certificaciones: efecto "placa brillante" con canvas (igual que portafolio original) -->
-      <div class="certificaciones__grid" role="list">
-
-        <a href="https://skillshop.credential.net/3381bf8c-8686-472e-894a-986d860a1ff9#acc.9WPBvdFA"
-           class="cert-card" data-shiny-button
-           role="listitem" target="_blank" rel="noopener noreferrer"
-           data-track="certification_clicked" data-track-label="google_ads_search"
-           aria-label="Google Ads Search Professional — Google Skillshop">
-          <canvas></canvas>
-          <div class="cert-card__glow" aria-hidden="true"></div>
-          <div class="cert-card__body">
-            <div class="cert-card__info">
-              <p class="cert-card__name">Google Ads Search Professional</p>
-              <p class="cert-card__issuer">Google Skillshop</p>
-            </div>
-          </div>
-          <img class="cert-card__badge"
-               src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/search%2Bprofessionals%2Bbadge-640w.png"
-               alt="Google Ads badge" aria-hidden="true">
-        </a>
-
-        <a href="https://app.hubspot.com/academy/achievements/fr1gc72w/es/1/juan-francisco-noriega-retana/certificado-en-optimizacion-del-inbound-marketing"
-           class="cert-card" data-shiny-button
-           role="listitem" target="_blank" rel="noopener noreferrer"
-           data-track="certification_clicked" data-track-label="hubspot_inbound"
-           aria-label="Inbound Marketing — HubSpot Academy">
-          <canvas></canvas>
-          <div class="cert-card__glow" aria-hidden="true"></div>
-          <div class="cert-card__body">
-            <div class="cert-card__info">
-              <p class="cert-card__name">Inbound Marketing</p>
-              <p class="cert-card__issuer">HubSpot Academy</p>
-            </div>
-          </div>
-          <img class="cert-card__badge"
-               src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/HubSpot-Logo.png"
-               alt="HubSpot logo" aria-hidden="true">
-        </a>
-
-        <a href="https://app.hubspot.com/academy/achievements/3x5cw81x/es/1/juan-francisco-noriega-retana/certificado-en-el-software-de-marketing-de-hubspot"
-           class="cert-card" data-shiny-button
-           role="listitem" target="_blank" rel="noopener noreferrer"
-           data-track="certification_clicked" data-track-label="hubspot_software"
-           aria-label="Software de Marketing HubSpot — HubSpot Academy">
-          <canvas></canvas>
-          <div class="cert-card__glow" aria-hidden="true"></div>
-          <div class="cert-card__body">
-            <div class="cert-card__info">
-              <p class="cert-card__name">Software de Marketing HubSpot</p>
-              <p class="cert-card__issuer">HubSpot Academy</p>
-            </div>
-          </div>
-          <img class="cert-card__badge"
-               src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/HubSpot-Logo.png"
-               alt="HubSpot logo" aria-hidden="true">
-        </a>
-
-        <a href="https://app.smalltalk2.me/cert/7ba3ea7f"
-           class="cert-card" data-shiny-button
-           role="listitem" target="_blank" rel="noopener noreferrer"
-           data-track="certification_clicked" data-track-label="english_c1"
-           aria-label="Inglés C1 — SmallTalk2Me">
-          <canvas></canvas>
-          <div class="cert-card__glow" aria-hidden="true"></div>
-          <div class="cert-card__body">
-            <div class="cert-card__info">
-              <p class="cert-card__name">Inglés: evaluación C1 · B2 de trabajo</p>
-              <p class="cert-card__issuer">SmallTalk2Me</p>
-            </div>
-          </div>
-          <img class="cert-card__badge"
-               src="https://raw.githubusercontent.com/Fran15711/prueba1/refs/heads/main/samlltalk2me.png"
-               alt="SmallTalk2Me logo" aria-hidden="true">
-        </a>
-
-      </div><!-- /certificaciones__grid -->
-    </div>
-  </section>
-
-  <!-- ==========================================
-       7 · SOBRE MÍ — forma de trabajar
-  ========================================== -->
-  <section id="sobre-mi" class="s-sobre-mi" data-section-label="Sobre mí"
-           aria-labelledby="sobre-mi-title">
-    <div class="sobre-mi__inner">
-
-      <div class="sobre-mi__header">
-        <p class="section-eyebrow">Sobre mí</p>
-        <h2 class="section-title" id="sobre-mi-title">Cómo trabajo</h2>
-
-      </div>
-
-      <div class="sobre-mi__body">
-
-        <div class="sobre-mi__text-col">
-          <p class="sobre-mi__lead">
-            Lo mío no es decir que amo el marketing.
-            Es dejar que el trabajo lo demuestre.
-          </p>
-          <p class="sobre-mi__para">
-            Conecto estrategia, ejecución y datos.
-            Sin ego de canales: uso el que funciona.
-          </p>
-        </div>
-
-        <div class="sobre-mi__pillars" role="list" aria-label="Principios de trabajo">
-          <div class="pillar" role="listitem">
-            <span class="pillar__n" aria-hidden="true">01</span>
-            <p class="pillar__text">Trabajo con evidencia. Cuando un proyecto no tiene datos, los genero con tracking y auditorías. No me invento cosas.</p>
-          </div>
-          <div class="pillar" role="listitem">
-            <span class="pillar__n" aria-hidden="true">02</span>
-            <p class="pillar__text">No tengo ego con los canales. Uso el que tiene sentido para el objetivo.</p>
-          </div>
-          <div class="pillar" role="listitem">
-            <span class="pillar__n" aria-hidden="true">03</span>
-            <p class="pillar__text">Reporto con claridad. Los datos sirven cuando alguien puede entenderlos.</p>
-          </div>
-          <div class="pillar" role="listitem">
-            <span class="pillar__n" aria-hidden="true">04</span>
-            <p class="pillar__text">Prefiero hacer con criterio que seguir listas sin entender el porqué.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Contadores de vida laboral -->
-      <div class="sobre-mi__counters" role="list" aria-label="Métricas personales aproximadas">
-        <div class="life-stat" role="listitem">
-          <span class="life-stat__value"
-                data-to="300" data-speed="1200"
-                aria-label="Aproximadamente 300 blogs escritos">0</span>
-          <span class="life-stat__label">blogs escritos</span>
-        </div>
-        <div class="life-stat" role="listitem">
-          <span class="life-stat__value"
-                data-to="157" data-speed="900"
-                aria-label="Aproximadamente 157 proyectos terminados">0</span>
-          <span class="life-stat__label">proyectos terminados</span>
-        </div>
-        <div class="life-stat" role="listitem">
-          <span class="life-stat__value"
-                data-to="23" data-speed="600"
-                aria-label="23 marcas con evidencias">0</span>
-          <span class="life-stat__label">marcas con evidencias</span>
-        </div>
-        <div class="life-stat" role="listitem">
-          <span class="life-stat__value"
-                data-to="1700" data-speed="1500"
-                aria-label="Aproximadamente 1700 cafés">0</span>
-          <span class="life-stat__label">cafés (aprox.)</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       8 · CONTACTO — mínimo y directo
-  ========================================== -->
-  <section id="contacto" class="s-contacto" data-section-label="Contacto"
-           aria-labelledby="contacto-title">
-    <div class="contacto__inner">
-
-      <h2 class="contacto__title" id="contacto-title">
-        Si llegaste hasta aquí,<br>
-        probablemente ya tenemos algo que hablar.
-      </h2>
-
-      <nav class="contacto__links" aria-label="Canales de contacto">
-
-        <a href="mailto:francisconoriegaret15@gmail.com"
-           class="contacto__item contacto__item--primary"
-           data-track="contact_clicked"
-           data-track-label="email_direct">
-          <div class="contacto__item-content">
-            <span class="contacto__item-label">Email</span>
-            <span class="contacto__item-value">francisconoriegaret15@gmail.com</span>
-          </div>
-          <span class="contacto__item-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a href="https://www.linkedin.com/in/francisco-noriega-retana/"
-           class="contacto__item"
-           target="_blank" rel="noopener noreferrer"
-           data-track="contact_clicked"
-           data-track-label="linkedin">
-          <div class="contacto__item-content">
-            <span class="contacto__item-label">LinkedIn</span>
-            <span class="contacto__item-value">francisco-noriega-retana</span>
-          </div>
-          <span class="contacto__item-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a href="https://drive.google.com/uc?export=download&id=1CpryN4KDSgOH5dWwPK6GuVV47gEgyKS1"
-           id="cv-download-link"
-           class="contacto__item"
-           target="_blank"
-           rel="noopener noreferrer"
-           data-track="cv_downloaded"
-           data-track-label="cv_pdf">
-          <div class="contacto__item-content">
-            <span class="contacto__item-label">CV</span>
-            <span class="contacto__item-value">Descargar PDF</span>
-          </div>
-          <span class="contacto__item-arrow" aria-hidden="true">↓</span>
-        </a>
-
-      </nav>
-
-      <p class="contacto__footer">
-        Francisco Noriega · Marketing · <span id="current-year"></span>
-      </p>
-
-    </div>
-  </section>
-
-</main><!-- /site -->
-
-<!-- ============================================================
-     EVIDENCE DRAWER — panel de evidencias por marca
-     Se muestra cuando se hace click en un hexágono.
-     script.js inyecta el contenido y controla aria-hidden.
-============================================================ -->
-<div id="evidence-drawer" class="evidence-drawer" aria-hidden="true">
-  <div class="evidence-drawer__backdrop" id="evidence-backdrop"></div>
-  <div class="evidence-drawer__panel"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="evidence-brand-name"
-       tabindex="-1">
-    <div class="evidence-drawer__handle" aria-hidden="true"></div>
-    <div class="evidence-drawer__header">
-      <div class="evidence-drawer__info">
-        <h3 class="evidence-drawer__name" id="evidence-brand-name">—</h3>
-        <p class="evidence-drawer__sector" id="evidence-brand-sector">—</p>
-        <p class="evidence-drawer__desc" id="evidence-brand-desc">—</p>
-      </div>
-      <button class="evidence-drawer__close" id="evidence-close"
-              aria-label="Cerrar panel de evidencias">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M1 1L13 13M13 1L1 13"
-                stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-    <div class="evidence-drawer__items" id="evidence-items" role="list">
-      <!-- script.js inyecta los botones de evidencia aquí -->
-    </div>
+</section>
+
+<section id="metodo">
+  <div class="titulo">
+    <h2 data-en="I don’t show up to run ads. I show up to investigate.">No llego a poner campañas. Llego a investigar.</h2>
+    <p data-en="I don’t look for proof of what I already believed. I put everything on the table and see what comes out of mixing it.">No busco confirmar lo que ya suponía. Junto todos los elementos y veo qué sale de mezclarlos.</p>
   </div>
-</div>
-
-<!-- ============================================================
-     POPUP OVERLAY — para abrir evidencias de github.io en iframe
-     Para YouTube y externos: script.js abre en nueva pestaña.
-============================================================ -->
-<div id="popup-overlay" class="popup-overlay" hidden aria-hidden="true">
-  <div class="popup-overlay__backdrop" id="popup-backdrop"></div>
-  <div class="popup-overlay__frame" role="dialog" aria-modal="true"
-       aria-label="Evidencia del proyecto" tabindex="-1">
-    <div class="popup-overlay__toolbar">
-      <button class="popup-overlay__close" id="popup-close"
-              aria-label="Cerrar evidencia">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M1 1L13 13M13 1L1 13"
-                stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-    <iframe id="popup-iframe"
-            class="popup-overlay__iframe"
-            src="about:blank"
-            title="Evidencia del proyecto"
-            loading="lazy"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
-    </iframe>
+  <div class="bento pasos">
+    <article class="ficha m3"><h3 data-en="I gather">Reúno</h3><b class="dato">535 × 35</b><p data-en="At Galga I matched 535 campaigns against 35 months of sales, to see which ad ended in which machine.">En Galga crucé 535 campañas con 35 meses de ventas, para ver qué anuncio terminó en qué máquina.</p></article>
+    <article class="ficha m3"><h3 data-en="I diagnose">Diagnostico</h3><b class="dato">$85,700</b><p data-en="went to campaigns that never sold anything. They were cut, and we kept the ones that bring real buyers.">se habían ido en campañas que nunca vendieron. Se cortaron y nos quedamos con las que traen a quien sí compra.</p></article>
+    <article class="ficha m3"><h3 data-en="I build the solution">Construyo la solución</h3><p data-en="Marketing is the customer’s department. If something gets in the way of buying, I solve it: public prices, a credit simulator, machines in 3D.">Marketing es el departamento del cliente. Si algo le estorba para comprar, lo resuelvo: precios a la vista, simulador de crédito, máquinas en 3D.</p></article>
+    <article class="ficha azul m3"><h3 data-en="I measure to the sale">Mido hasta la venta</h3><p data-en="Not to the click or the like. If a campaign brings messages but no machine is sold, it doesn’t work.">No hasta el clic ni hasta el like. Si una campaña trae mensajes y no se vende una máquina, no funciona.</p></article>
   </div>
-</div>
+</section>
 
-<script src="script.js" defer></script>
+<section id="play">
+  <div class="titulo">
+    <h2 data-en="Press play.">Dale play.</h2>
+    <p data-en="Radio, video, a magazine and four thieves who found a new job.">Radio, video, una revista y cuatro ladrones que cambiaron de trabajo.</p>
+  </div>
+  <div class="bento">
+    <article class="ficha amarillo m6 radio">
+      <button type="button" class="tocar" id="tocar" aria-label="Reproducir el comercial de radio"><canvas id="ondas" width="640" height="640" aria-hidden="true"></canvas><img src="img/radio.webp" width="640" height="481" loading="lazy" alt=""></button>
+      <div class="rt">
+        <h3 data-en="Radio ad for Centinela">Comercial de radio para Centinela</h3>
+        <p data-en="Tap the radio to turn it on.">Toca el radio para prenderlo.</p>
+        <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Avance del comercial" aria-valuemin="0" aria-valuemax="29" aria-valuenow="0"></div>
+        <p><span id="seg">0:00</span> / 0:29</p>
+      </div>
+      <audio id="audio" src="audio/centinela.mp3" preload="metadata"></audio>
+    </article>
+    <div class="ficha m6 ladrones">
+      <div class="lt"><h3 data-en="With Centinela alarms, thieves had to find another job">Con las alarmas Centinela, los ladrones tuvieron que buscar otro trabajo</h3><p data-en="One is a crocodile tamer now. Another is a human cannonball.">Uno ya es domador de cocodrilos. Otro, hombre bala.</p></div>
+      <div class="tira" tabindex="0" role="region" aria-label="Campaña de los ladrones">
+        <button type="button" data-abrir="ladrones" data-i="0"><img src="img/ladron-1.webp" loading="lazy" alt="El Chino, de ladrón a domador"></button>
+        <button type="button" data-abrir="ladrones" data-i="1"><img src="img/ladron-2.webp" loading="lazy" alt="El Gato, de ladrón a limpiador de cables"></button>
+        <button type="button" data-abrir="ladrones" data-i="2"><img src="img/ladron-3.webp" loading="lazy" alt="El Güero, hombre bala y ex ladrón de casas"></button>
+        <button type="button" data-abrir="ladrones" data-i="3"><img src="img/ladron-4.webp" loading="lazy" alt="El Pelos, domador de leones y ex ladrón de negocios"></button>
+      </div>
+    </div>
+
+    <button type="button" class="ficha m4 foto alto cine" data-abrir="andrade">
+      <img src="img/v-andrade.webp" loading="lazy" alt="Maqueta del documental Andrade: el renacimiento de la ciudad jardín">
+      <span class="play" aria-hidden="true"></span>
+      <span class="pie"><b data-en="Selling a tower with its neighborhood’s history">Vender una torre con la historia de su colonia</b><span data-en="I researched the archives and wrote a full magazine for Bikia. The documentary stayed as a proposal.">Investigué en archivos y escribí una revista completa para Bikia. El documental se quedó en propuesta.</span></span>
+    </button>
+    <button type="button" class="ficha m2 foto alto" data-abrir="andrade" data-i="1">
+      <img src="img/andrade-portada.webp" loading="lazy" alt="Portada de la revista Memorias de la Andrade">
+      <span class="pie"><b>Memorias de la Andrade</b><span data-en="23 pages. Open the cover">23 páginas. Abre la portada</span></span>
+    </button>
+
+    <button type="button" class="ficha m3 foto alto par" data-abrir="camila">
+      <img src="img/v-camila.webp" loading="lazy" alt="La perrita Camila en Plaza Norte">
+      <span class="play" aria-hidden="true"></span>
+      <span class="pie"><b data-en="Camila goes to the mall">Camila va a la plaza</b><span data-en="Plaza Norte, told by a dog">Plaza Norte, contada por una perrita</span></span>
+    </button>
+    
+    <button type="button" class="ficha m3 foto alto par" data-abrir="italian">
+      <img src="img/v-italian.webp" loading="lazy" alt="Animación en pizarrón para Italian Coffee">
+      <span class="play" aria-hidden="true"></span>
+      <span class="pie"><b>Italian Coffee</b><span data-en="Internal marketing: branches in friendly competition for a prize">Endomarketing: sucursales en competencia sana por un premio</span></span>
+    </button>
+
+    <div class="ficha m6 denver">
+      <div class="dt">
+        <h3 data-en="Four cowboy influencers for Denver Icy">Cuatro influencers vaqueros para Denver Icy</h3>
+        <div class="escala antes" role="img" aria-label="Ingresos 62.8% más y unidades 72.3% más que el periodo anterior">
+          <div><span data-en="Revenue">Ingresos</span><i style="--w:100"></i><i class="b2" style="--w:162.8"></i><b>+62.8%</b></div>
+          <div><span data-en="Units">Unidades</span><i style="--w:100"></i><i class="b2" style="--w:172.3"></i><b>+72.3%</b></div>
+        </div>
+        <p class="nota" data-en="Gray: previous period. Blue: June 12 to August 3.">Gris: periodo anterior. Azul: 12 de junio al 3 de agosto.</p>
+      </div>
+      <div class="cuatro">
+        <button type="button" data-abrir="denver" data-i="0"><img src="img/denver-1.webp" loading="lazy" alt="Influencer vaquera con caballo blanco"></button>
+        <button type="button" data-abrir="denver" data-i="1"><img src="img/denver-2.webp" loading="lazy" alt="Influencer vaquera con caballo"></button>
+        <button type="button" data-abrir="denver" data-i="2"><img src="img/denver-3.webp" loading="lazy" alt="Influencer con caballo en un rancho"></button>
+        <button type="button" data-abrir="denver" data-i="3"><img src="img/denver-4.webp" loading="lazy" alt="Influencer vaquero con soga"></button>
+      </div>
+    </div>
+
+    <button type="button" class="ficha m3 foto par" data-abrir="chimirica">
+      <img src="img/chi-1.webp" loading="lazy" alt="Pieza de Chimirica">
+      <span class="pie"><b>“A chimi gusta”</b><span data-en="The voice of a sauce brand">La voz de una marca de salsas</span></span>
+    </button>
+    <button type="button" class="ficha m3 foto par" data-abrir="evacolors">
+      <img src="img/evacolors-1.webp" loading="lazy" alt="Stand de Evacolors en Expo Empaque Norte">
+      <span class="pie"><b data-en="Evacolors booth">Stand de Evacolors</b><span>Expo Empaque Norte</span></span>
+    </button>
+  </div>
+</section>
+
+<section id="marcas">
+  <div class="titulo">
+    <h2 data-en="I’ve worked with brands in more than 11 industries.">He trabajado con marcas de más de 11 rubros.</h2>
+    <p data-en="Most of them from a marketing agency in León. Tap a brand to see the work.">La mayoría, desde una agencia de marketing en León. Toca una marca para ver el trabajo.</p>
+  </div>
+  <ul id="lista"></ul>
+</section>
+
+<section id="respaldo">
+  <div class="titulo"><h2 data-en="Don’t take my word for it.">No me creas a mí.</h2></div>
+  <div class="bento">
+    <a class="ficha m2 carta" href="https://fran15711.github.io/cartarecomendacionevacolors/" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="carta_evacolors"><b>Evacolors</b><span data-en="Recommendation letter">Carta de recomendación</span></a>
+    <a class="ficha m2 carta" href="https://fran15711.github.io/cartarecomendacionmdr/" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="carta_mercadoctor"><b>Mercadoctor</b><span data-en="Recommendation letter">Carta de recomendación</span></a>
+    <a class="ficha m2 carta" href="https://fran15711.github.io/cartasrecomendacion/" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="carta_mex7"><b>Mex7 Boots</b><span data-en="Recommendation letter">Carta de recomendación</span></a>
+    <a class="ficha m2 carta" href="https://skillshop.credential.net/3381bf8c-8686-472e-894a-986d860a1ff9#acc.9WPBvdFA" target="_blank" rel="noopener" data-evento="certification_click" data-etiqueta="google_ads"><b>Google Ads</b><span data-en="Certificate">Certificado</span></a>
+    <a class="ficha m2 carta" href="https://app.hubspot.com/academy/achievements/3x5cw81x/es/1/juan-francisco-noriega-retana/certificado-en-el-software-de-marketing-de-hubspot" target="_blank" rel="noopener" data-evento="certification_click" data-etiqueta="hubspot_software"><b>HubSpot Marketing</b><span data-en="Certificate">Certificado</span></a>
+    <a class="ficha m2 carta" href="https://app.hubspot.com/academy/achievements/fr1gc72w/es/1/juan-francisco-noriega-retana/certificado-en-optimizacion-del-inbound-marketing" target="_blank" rel="noopener" data-evento="certification_click" data-etiqueta="hubspot_inbound"><b>HubSpot Inbound</b><span data-en="Certificate">Certificado</span></a>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <h2 data-en="Got something hard to sell? Write me.">¿Tienes algo difícil de vender? Escríbeme.</h2>
+  <p class="sub" data-en="If you’re seeing this, I want to work with you.">Si estás viendo esto, quiero trabajar contigo.</p>
+  <div class="acciones">
+    <a class="boton lleno" href="mailto:francisconoriegaret15@gmail.com" data-evento="contact_click" data-etiqueta="correo" data-en="Write me">Escríbeme</a>
+    <a class="boton" data-cv data-evento="cv_click" data-etiqueta="cv_contacto" href="#" data-en="Download résumé">Descargar CV</a>
+    <a class="boton" href="https://www.linkedin.com/in/francisco-noriega-retana/" target="_blank" rel="noopener" data-evento="contact_click" data-etiqueta="linkedin">LinkedIn</a>
+  </div>
+  <p class="correo">francisconoriegaret15@gmail.com</p>
+</section>
+</main>
+
+<dialog id="visor" aria-label="Visor">
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+  <div class="medio" id="medio"></div>
+  <button type="button" class="nav ant" id="ant" aria-label="Anterior">‹</button>
+  <button type="button" class="nav sig" id="sig" aria-label="Siguiente">›</button>
+  <p id="leyenda"></p>
+</dialog>
+<dialog id="hoja" aria-label="Marca">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+  <div id="hoja-c"></div>
+</dialog>
+<script src="espectro.js"></script>
+<script src="marcas.js"></script>
+<script src="sitio.js"></script>
 </body>
 </html>
