@@ -42,17 +42,24 @@ const leer = k => { try { return localStorage.getItem(k); } catch { return null;
 
 /* ===== Gráficas ===== */
 let vista = 'prom';
-const MESES = [['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov'], ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov']];
-const VENTAS = [225, 61, 116, 50, 103, 45, 144, 171, 105, 211, 240];
+/* Ventas por campañas y web, índice: promedio mensual de enero a junio de 2025 = 100.
+   Fuente: registro de ventas, enero de 2025 a noviembre de 2026. */
+const MESES = [['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']];
+const V25 = [239, 86, 39, 49, 126, 61, 160, 88, 100, 279, 337, 198], V26 = [89, 0, 245, 209, 235, 205, 377, 80, 106, 112, 137];
+const SEM = [[100, ['ene a jun 25', 'Jan–Jun 25']], [194, ['jul a dic 25', 'Jul–Dec 25']], [164, ['ene a jun 26', 'Jan–Jun 26']], [162, ['jul a nov 26', 'Jul–Nov 26']]];
+const TITULAR = {
+  prom: ['+94%', ['en ventas por marketing, del primer al segundo semestre de 2025', 'in marketing-driven sales, first to second half of 2025'], ['', '']],
+  a25: ['+94%', ['de julio a diciembre contra enero a junio', 'July to December vs January to June'], [' La temporada alta va de octubre a enero.', ' High season runs from October to January.']],
+  a26: ['+64%', ['de enero a junio contra los mismos meses de 2025', 'January to June vs the same months of 2025'], [' En gris, 2025.', ' 2025 in gray.']],
+};
 const pintarVentas = n => {
-  const ene = [100, ['enero a junio', 'January to June'][n], 0];
-  const d = { prom: [ene, [174, ['julio a noviembre', 'July to November'][n], 1]], cierre: [ene, [226, ['octubre y noviembre', 'October and November'][n], 1]], mes: VENTAS.map((v, i) => [v, MESES[n][i], i > 5]) }[vista];
-  $('#num').textContent = vista === 'cierre' ? '2.3×' : '+74%';
-  $('#num-t').textContent = vista === 'cierre' ? ['lo que se vendía al mes en el primer semestre', 'the monthly sales of the first half'][n] : ['en ventas promedio al mes', 'in average monthly sales'][n];
-  $('#nota-v').textContent = $('#nota-v').dataset[n ? 'en' : 'es'] + (vista === 'prom' ? '' : [' La temporada alta va de octubre a enero.', ' High season runs from October to January.'][n]);
-  const tope = 240;
-  $('#ventas').className = 'barras' + (vista === 'mes' ? '' : ' dos');
-  $('#ventas').innerHTML = d.map(([v, m, f], i) => `<div class="${f ? 'f' : ''}"><b>${v}</b><i style="height:${v / tope * 74}%;animation-delay:${i * 35}ms"></i><span>${m}</span></div>`).join('');
+  const [num, t, extra] = TITULAR[vista], alto = (v, tope) => Math.max(v / tope * 74, .8);
+  $('#num').textContent = num; $('#num-t').textContent = t[n];
+  $('#nota-v').textContent = $('#nota-v').dataset[n ? 'en' : 'es'] + extra[n];
+  const d = vista === 'prom' ? SEM.map(([v, m], i) => [v, m[n], i > 0]) : vista === 'a25' ? V25.map((v, i) => [v, MESES[n][i], i > 5]) : V26.map((v, i) => [v, MESES[n][i], 1, V25[i]]);
+  const tope = vista === 'prom' ? 194 : 377;
+  $('#ventas').className = 'barras' + (vista === 'prom' ? ' dos' : '');
+  $('#ventas').innerHTML = d.map(([v, m, f, antes], i) => `<div class="${f ? 'f' : ''}"><b>${v}</b>${antes ? `<u><i class="antes" style="height:${alto(antes, tope) * 1.24}%"></i><i style="height:${alto(v, tope) * 1.24}%;animation-delay:${i * 35}ms"></i></u>` : `<i style="height:${alto(v, tope)}%;animation-delay:${i * 35}ms"></i>`}<span>${m}</span></div>`).join('');
   $('#ventas').setAttribute('aria-label', d.map(x => x[1] + ' ' + x[0]).join(', '));
 };
 $$('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; $$('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintarVentas(idioma === 'en' ? 1 : 0); enviar('evidence_click', { evidence_label: 'Gráfica: ' + vista, project_name: 'Galga' }); });
