@@ -294,8 +294,6 @@ button:active,a.ficha:active{opacity:.85}
 .pantalla .pie span{display:block}
 #contacto{padding-bottom:clamp(80px,9vw,130px)}
 @media(max-width:800px){.pasos4 ol{grid-template-columns:1fr;gap:18px}.tt3{padding-right:24px}.foto.par[data-abrir]{grid-column:span 3}}
-.rank li a{display:flex;align-items:center;gap:14px;width:100%}
-.rank i{flex:none;font-style:normal;font-size:13px;font-weight:500;background:#ececef;border-radius:99px;padding:6px 12px;margin-left:4px}
-.rank li>em{margin-right:86px}
-@media(hover:hover){.rank a:hover i{background:var(--azul)}}
-@media(max-width:800px){.rank i{padding:6px 10px;font-size:12px}.rank li,.rank li a{gap:10px;font-size:15px}.rank li>em{margin-right:76px}}
+.rank{gap:13px}
+.rank li{font-size:clamp(17px,1.5vw,19px)}.rank b{width:46px;height:46px;font-size:24px}
+.rank small{display:block;font-size:13.5px;font-weight:400;color:#5b5b63;line-height:1.3}

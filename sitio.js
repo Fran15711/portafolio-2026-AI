@@ -8,7 +8,7 @@ const CV = {
 const HISTORIAS = [['mariana-1', 'Mariana Rodríguez'], ['mariana-2', 'Mariana Rodríguez'], ['mariana-3', 'Mariana Rodríguez'], ['marcela', 'Marcela Mistral']];
 /* Máquinas 3D, servidas desde Shopify */
 const MODELOS = 'https://cdn.shopify.com/3d/models/';
-const MAQ = { a: 'o/808b7f79b9e9ccfd/SM-05PC_3D_lite.glb', d: 'o/21780a9372e15f12/SM-05BA_3D_lite.glb', e: 'o/7c599d307353f020/SM-21SM-2_3D_lite.glb', f: 'o/3e4ce0f806346b15/SM-09_3D_lite.glb' };
+const MAQ = { a: 'o/808b7f79b9e9ccfd/SM-05PC_3D_lite.glb', b: 'o/a290440b195ebcbe/SM-15V-S_3D_lite.glb', c: 'o/cf11f9e383a4d0d4/SM-07A_3D_lite.glb', d: 'o/21780a9372e15f12/SM-05BA_3D_lite.glb' };
 const serie = (k, n, t) => Array.from({ length: n }, (_, i) => ({ img: `img/${k}-${i + 1}.webp`, t }));
 const COL = {
   chocko: HISTORIAS.map(([k, q]) => ({ video: `video/${k}.mp4`, foto: `img/${k}.webp`, vert: true, t: [q + ' para Chocko y Conejos', q + ' for Chocko and Conejos'] })),
@@ -56,9 +56,9 @@ const pintarVentas = n => {
   $('#ventas').setAttribute('aria-label', d.map(x => x[1] + ' ' + x[0]).join(', '));
 };
 $$('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; $$('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintarVentas(idioma === 'en' ? 1 : 0); enviar('evidence_click', { evidence_label: 'Gráfica: ' + vista, project_name: 'Galga' }); });
-/* [palabra, búsquedas al mes, mejor posición, se puede comprobar hoy]. El link solo va en las que hoy salen en los primeros cuatro lugares. */
-const RANK = [['plotter', 27100, 1], ['plotter de impresión', 6600, 1, 1], ['bordadora', 4400, 1, 1], ['máquina para bordar', 1300, 1], ['calandra', 1300, 2, 1], ['papel tissue', 1000, 1, 1], ['bordadora industrial', 880, 1, 1], ['máquina tejedora', 0, 1, 1], ['cortadora industrial', 0, 1]];
-const pintarRank = n => { $('#rank').innerHTML = RANK.map(([p, v, l, ver]) => { const d = `<b${l > 1 ? ' class="dos"' : ''}>${l}</b><span>${p}</span><em>${v ? v.toLocaleString('en-US') : ''}</em>`; return `<li>${ver ? `<a href="https://www.google.com/search?q=${encodeURIComponent(p)}&hl=es&gl=mx" target="_blank" rel="noopener" data-evento="external_link_click" data-etiqueta="Google: ${p}">${d}<i>${n ? 'Check' : 'Ver hoy'}</i></a>` : d}</li>`; }).join(''); };
+/* [palabra, búsquedas al mes, mes en que estuvo en primero según Semrush] */
+const RANK = [['plotter', 27100, ['mayo', 'May']], ['plotter de impresión', 6600, ['mayo', 'May']], ['bordadora', 4400, ['agosto', 'August']], ['papel tissue', 1000, ['mayo', 'May']], ['bordadora industrial', 880, ['agosto', 'August']]];
+const pintarRank = n => { $('#rank').innerHTML = RANK.map(([p, v, m]) => `<li><b>1</b><span>${p}<small>${m[n]}${n ? ' 2026' : ' de 2026'}</small></span><em>${v.toLocaleString('en-US')} ${n ? 'a month' : 'al mes'}</em></li>`).join(''); };
 const VISITAS = [[0, 0, ['dic 24', 'Dec 24']], [4, 651, ['abr 25', 'Apr 25']], [8, 3245, ['ago 25', 'Aug 25']], [15, 4524, ['mar 26', 'Mar 26']]];
 const pintarVisitas = n => {
   const p = VISITAS.map(([x, y, t]) => [12 + x / 15 * 366, 172 - y / 4524 * 138, y, t[n]]), l = p.map(q => q[0] + ' ' + q[1]).join(' L');
@@ -138,8 +138,8 @@ onda.onkeydown = e => { const d = { ArrowRight: 3, ArrowLeft: -3 }[e.key]; if (d
 /* ===== Máquinas 3D =====
    Modelos reales que giran libres. Mientras cargan se ve la foto. */
 const giro = $('#giro'), cuadro = $('#cuadro');
-let maq = 'e', mv = null;
-const giradas = new Set(), ESTACION = { a: 'aletilla', d: 'botones', e: 'doble cabezal', f: 'pretina' };
+let maq = 'a', mv = null;
+const giradas = new Set(), ESTACION = { a: 'aletilla', b: 'abertura', c: 'bastilla', d: 'botones' };
 const modelo = () => {
   cuadro.src = `img/maq-${maq}.webp`;
   if (!mv) return;
