@@ -59,8 +59,10 @@ const pintarVentas = n => {
 };
 $$('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; $$('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintarVentas(idioma === 'en' ? 1 : 0); enviar('evidence_click', { evidence_label: 'Gráfica: ' + vista, project_name: 'Galga' }); });
 /* [palabra, búsquedas al mes, mes en que estuvo en primero según Semrush] */
-const RANK = [['plotter', 27100, ['mayo', 'May']], ['plotter de impresión', 6600, ['mayo', 'May']], ['bordadora', 4400, ['agosto', 'August']], ['papel tissue', 1000, ['mayo', 'May']], ['bordadora industrial', 880, ['agosto', 'August']]];
-const pintarRank = n => { $('#rank').innerHTML = RANK.map(([p, v, m]) => `<li><b>1</b><span>${p}<small>${m[n]}${n ? ' 2026' : ' de 2026'}</small></span><em>${v.toLocaleString('en-US')} ${n ? 'a month' : 'al mes'}</em></li>`).join(''); };
+/* Posición de galga.mx hoy: [búsqueda, lugar, búsquedas al mes, mes de 2026 en que llegó al 1 si aplica].
+   Se actualiza cada mes junto con la fecha de la nota en index.html. */
+const RANK = [['calandra', 2, 1300], ['bordadora industrial', 2, 880, ['agosto', 'August']], ['impresora dtf', 3, 8100], ['papel tissue', 3, 1000, ['mayo', 'May']], ['plotter de impresión', 4, 5400, ['mayo', 'May']], ['bordadora', 4, 3600, ['agosto', 'August']]];
+const pintarRank = n => { $('#rank').innerHTML = RANK.map(([p, l, v, m]) => `<li><b>${l}</b><span>${p}${m ? `<small>${n ? 'reached 1 in ' + m[1] : 'llegó al 1 en ' + m[0]}</small>` : ''}</span><em>${v.toLocaleString('en-US')} ${n ? 'a month' : 'al mes'}</em></li>`).join(''); };
 const VISITAS = [[0, 0, ['dic 24', 'Dec 24']], [4, 651, ['abr 25', 'Apr 25']], [8, 3245, ['ago 25', 'Aug 25']], [15, 4524, ['mar 26', 'Mar 26']]];
 const pintarVisitas = n => {
   const p = VISITAS.map(([x, y, t]) => [12 + x / 15 * 366, 172 - y / 4524 * 138, y, t[n]]), l = p.map(q => q[0] + ' ' + q[1]).join(' L');
