@@ -43,23 +43,22 @@ const leer = k => { try { return localStorage.getItem(k); } catch { return null;
 /* ===== Gráficas ===== */
 let vista = 'prom';
 /* Ventas por campañas y web, índice: promedio mensual de enero a junio de 2025 = 100.
-   Fuente: registro de ventas, enero de 2025 a junio de 2026. */
+   Fuente: registro de ventas, enero a diciembre de 2025. */
 const MESES = [['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']];
-const V25 = [239, 86, 39, 49, 126, 61, 160, 88, 100, 279, 337, 198], V26 = [89, 0, 245, 209, 235, 205];
-const SEM = [[100, ['ene a jun 25', 'Jan–Jun 25']], [194, ['jul a dic 25', 'Jul–Dec 25']], [164, ['ene a jun 26', 'Jan–Jun 26']]];
+const V25 = [239, 86, 39, 49, 126, 61, 160, 88, 100, 279, 337, 198];
+const SEM = [[100, ['enero a junio', 'January to June']], [194, ['julio a diciembre', 'July to December']]];
 const TITULAR = {
   prom: ['+94%', ['en ventas por marketing, del primer al segundo semestre de 2025', 'in marketing-driven sales, first to second half of 2025'], ['', '']],
   a25: ['+94%', ['de julio a diciembre contra enero a junio', 'July to December vs January to June'], [' La temporada alta va de octubre a enero.', ' High season runs from October to January.']],
-  a26: ['+64%', ['de enero a junio contra los mismos meses de 2025', 'January to June vs the same months of 2025'], [' En gris, 2025.', ' 2025 in gray.']],
 };
 const pintarVentas = n => {
   const [num, t, extra] = TITULAR[vista], alto = (v, tope) => Math.max(v / tope * 74, .8);
   $('#num').textContent = num; $('#num-t').textContent = t[n];
   $('#nota-v').textContent = $('#nota-v').dataset[n ? 'en' : 'es'] + extra[n];
-  const d = vista === 'prom' ? SEM.map(([v, m], i) => [v, m[n], i > 0]) : vista === 'a25' ? V25.map((v, i) => [v, MESES[n][i], i > 5]) : V26.map((v, i) => [v, MESES[n][i], 1, V25[i]]);
-  const tope = { prom: 194, a25: 337, a26: 245 }[vista];
+  const d = vista === 'prom' ? SEM.map(([v, m], i) => [v, m[n], i > 0]) : V25.map((v, i) => [v, MESES[n][i], i > 5]);
+  const tope = { prom: 194, a25: 337 }[vista];
   $('#ventas').className = 'barras' + (vista === 'prom' ? ' dos' : '');
-  $('#ventas').innerHTML = d.map(([v, m, f, antes], i) => `<div class="${f ? 'f' : ''}"><b>${v}</b>${antes ? `<u><i class="antes" style="height:${alto(antes, tope) * 1.24}%"></i><i style="height:${alto(v, tope) * 1.24}%;animation-delay:${i * 35}ms"></i></u>` : `<i style="height:${alto(v, tope)}%;animation-delay:${i * 35}ms"></i>`}<span>${m}</span></div>`).join('');
+  $('#ventas').innerHTML = d.map(([v, m, f], i) => `<div class="${f ? 'f' : ''}"><b>${v}</b><i style="height:${alto(v, tope)}%;animation-delay:${i * 35}ms"></i><span>${m}</span></div>`).join('');
   $('#ventas').setAttribute('aria-label', d.map(x => x[1] + ' ' + x[0]).join(', '));
 };
 $$('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; $$('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintarVentas(idioma === 'en' ? 1 : 0); enviar('evidence_click', { evidence_label: 'Gráfica: ' + vista, project_name: 'Galga' }); });
